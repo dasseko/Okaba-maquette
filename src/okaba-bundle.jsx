@@ -8172,12 +8172,7 @@ function ChipRow({ opts, value, onPick }) {
 }
 
 const PKG = [
-  { id: 'free', name: 'Free', icon: 'user', price: 0, priceStr: 'Gratuit', tone: '#1F73C4', tag: 'Pour commencer',
-    perks: ['2 annonces actives', 'En ligne 30 jours', 'Visibilité standard', 'Messagerie intégrée'] },
-  { id: 'pro', name: 'Pro', icon: 'verified', price: 3500, priceStr: '3 500 F', per: '/ mois', tone: OK.green, popular: true, tag: 'Le plus choisi',
-    perks: ['20 annonces actives', 'Badge Pro vérifié', '1 annonce en vedette / mois', 'Remontée automatique', 'Statistiques de vues'] },
-  { id: 'business', name: 'Business', icon: 'shop', price: 12000, priceStr: '12 000 F', per: '/ mois', tone: '#B8860B', tag: 'Boutiques & pros',
-    perks: ['Annonces illimitées', 'Boutique certifiée', 'Mises en vedette incluses', 'Éligible badge Made in Gabon', 'Support prioritaire'] },
+  { id: 'free', name: 'Free' }, { id: 'starter', name: 'Starter' }, { id: 'business', name: 'Business' }, { id: 'premium', name: 'Premium' },
 ];
 
 // ── RÉFÉRENCER UN ÉTABLISSEMENT ────────────────────────────
@@ -9170,7 +9165,7 @@ function EtabScreen() {
           <PubCard title="Galerie" icon="camera"><div style={{ display: 'flex', gap: 10 }}><button onClick={() => setMedia(current => [...current, { type: 'photo' }])} style={{ flex: 1, height: 44, borderRadius: 12, border: `1.5px solid ${OK.green}`, background: 'rgba(0,102,0,.06)', color: OK.green, fontWeight: 800 }}>Photo</button><button onClick={() => setMedia(current => [...current, { type: 'video' }])} style={{ flex: 1, height: 44, borderRadius: 12, border: `1.5px solid ${OK.red}`, background: 'rgba(224,36,27,.05)', color: OK.red, fontWeight: 800 }}>Vidéo</button></div><div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 12 }}>{media.map((item, index) => <div key={`${item.type}-${index}`} style={{ position: 'relative', aspectRatio: '1', borderRadius: 12, overflow: 'hidden' }}><Img src={coverImg} style={{ position: 'absolute', inset: 0 }}/>{item.type === 'video' && <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,.25)' }}><Icon name="video" size={22} color="#fff"/></span>}<button onClick={() => setMedia(current => current.filter((_, itemIndex) => itemIndex !== index))} aria-label="Supprimer" style={{ position: 'absolute', top: 5, right: 5, width: 22, height: 22, borderRadius: 999, border: 0, background: 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="close" size={12} color="#fff"/></button></div>)}</div></PubCard>
         </div>}
 
-        {step === iPkg && <div style={{ padding: '10px 16px 20px' }}><div style={{ fontFamily: FX, fontWeight: 800, fontSize: 18, color: OK.green }}>Choisissez votre forfait</div><p style={{ margin: '4px 0 14px', fontFamily: FX, fontSize: 12.5, color: OK.ink2 }}>Référencez-vous gratuitement, ou passez Pro pour être vérifié et mis en avant.</p><div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>{ETAB_PKG.map(offer => { const on = pkg === offer.id; return <button key={offer.id} onClick={() => setPkg(offer.id)} style={{ textAlign: 'left', cursor: 'pointer', background: '#fff', borderRadius: 16, padding: '14px 15px', border: on ? `2px solid ${offer.tone}` : `1px solid ${OK.line}` }}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><div style={{ flex: 1 }}><div style={{ fontFamily: FX, fontSize: 16, fontWeight: 800, color: OK.ink }}>{offer.name}</div><div style={{ fontFamily: FX, fontSize: 11.5, color: OK.ink3 }}>{offer.tag}</div></div><strong style={{ fontFamily: FX, fontSize: 20, color: OK.ink }}>{offer.priceStr}</strong>{offer.per && <span style={{ fontSize: 11, color: OK.ink3 }}>{offer.per}</span>}</div>{on && <div style={{ marginTop: 12, paddingTop: 10, borderTop: `1px solid ${OK.line}`, display: 'grid', gap: 7 }}>{offer.perks.map(perk => <span key={perk} style={{ fontFamily: FX, fontSize: 12, color: OK.ink2 }}>✓ {perk}</span>)}</div>}</button>; })}</div></div>}
+        {step === iPkg && <div style={{ padding: '10px 16px 20px' }}><div style={{ fontFamily: FX, fontWeight: 800, fontSize: 18, color: OK.green, marginBottom: 5 }}>Mon abonnement</div><SubscriptionPackPicker value={pkg} onChange={setPkg} context="établissement"/></div>}
       </div>
     </Screen>
   );
@@ -9447,7 +9442,7 @@ function LegacyProposerServiceScreen() {
 
   if (preview) return <Screen bg={OK.bg2} statusDark footerPad={92} footer={<div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 50, display: 'flex', gap: 10, padding: `12px 16px ${APP_DETAIL_BOTTOM_PADDING}`, borderTop: `1px solid ${OK.line}`, background: '#fff' }}><button onClick={() => setPreview(false)} style={{ flex: 1, height: 52, borderRadius: 14, border: `1.5px solid ${OK.line}`, background: '#fff', color: OK.ink, fontFamily: FX, fontWeight: 800 }}>Modifier</button><button onClick={() => { setPreview(false); setOffer(true); }} style={{ flex: 1.35, height: 52, borderRadius: 14, border: 0, background: OK.green, color: '#fff', fontFamily: FX, fontWeight: 800 }}>Choisir mon forfait</button></div>}><div data-screen-label="Aperçu service"><GreenHeader title="Aperçu de la fiche" onBack={() => setPreview(false)}/><div style={{ position: 'relative', height: 190 }}><Img src={cover} style={{ position: 'absolute', inset: 0 }} overlay="linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.5))"/></div><div style={{ padding: '0 16px 24px', marginTop: -26, position: 'relative' }}><PubCard><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><div style={{ width: 58, height: 58, borderRadius: 15, overflow: 'hidden', border: '3px solid #fff', marginTop: -34 }}><Img src={cover} style={{ width: '100%', height: '100%' }}/></div><div><div style={{ display: 'flex', gap: 5, alignItems: 'center' }}><strong style={{ fontFamily: FX, fontSize: 18, color: OK.ink }}>{name}</strong>{identity && <Icon name="verified" size={16} color={OK.green}/>}</div><div style={{ color: OK.green, fontFamily: FX, fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>{[mainJob, ...secondaryJobs].join(' · ')}</div></div></div><p style={{ fontFamily: FX, fontSize: 13, color: OK.ink2, lineHeight: 1.55 }}>{bio}</p><div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>{[priceLabel, `${quarter || city} · ${radius}`, emergency && 'Urgences 24/7'].filter(Boolean).map(item => <span key={item} style={{ padding: '6px 9px', borderRadius: 999, background: OK.bg2, fontFamily: FX, fontSize: 10.5, fontWeight: 800, color: OK.ink2 }}>{item}</span>)}</div></PubCard><div style={{ marginTop: 12 }}><PubCard title="Disponibilités & contact" icon="clock"><div style={{ fontFamily: FX, fontSize: 12.5, lineHeight: 1.7, color: OK.ink2 }}>{days.join(', ')} · {hours}<br/>{phone}{whatsapp && whatsapp !== phone ? ` · WhatsApp ${whatsapp}` : ''}</div></PubCard></div><div style={{ marginTop: 12 }}><PubCard title="Portfolio" icon="camera"><div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 7 }}>{Array.from({ length: photos }).slice(0, 6).map((_, index) => <div key={index} style={{ position: 'relative', aspectRatio: '1', borderRadius: 10, overflow: 'hidden' }}><Img src={cover} style={{ position: 'absolute', inset: 0 }}/></div>)}</div></PubCard></div></div></div></Screen>;
 
-  if (offer) return <Screen bg={OK.bg2} statusDark footerPad={92} footer={<PubBar label="Soumettre pour validation" icon="check" onClick={submit}/>}><div data-screen-label="Forfait service"><GreenHeader title="Votre forfait" onBack={goBack}/><div style={{ padding: '16px' }}><h2 style={{ margin: 0, fontFamily: FX, fontSize: 19, color: OK.green }}>Choisissez votre visibilité</h2><p style={{ margin: '5px 0 14px', fontFamily: FX, fontSize: 12.5, color: OK.ink2 }}>Une fiche simple est gratuite. Vous pourrez changer de forfait plus tard.</p><div style={{ display: 'grid', gap: 11 }}>{PROXIMITY_PKG.map(item => { const on = pkg === item.id; return <button key={item.id} onClick={() => setPkg(item.id)} style={{ padding: '14px 15px', textAlign: 'left', borderRadius: 16, border: on ? `2px solid ${item.tone}` : `1px solid ${OK.line}`, background: '#fff', cursor: 'pointer' }}><div style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}><strong style={{ flex: 1, fontFamily: FX, fontSize: 16, color: OK.ink }}>{item.name}</strong><strong style={{ fontFamily: FX, fontSize: 19, color: OK.ink }}>{item.priceStr}</strong>{item.per && <span style={{ fontFamily: FX, fontSize: 10.5, color: OK.ink3 }}>{item.per}</span>}</div><div style={{ marginTop: 2, fontFamily: FX, fontSize: 11, color: OK.ink3 }}>{item.tag}</div>{on && <div style={{ display: 'grid', gap: 6, marginTop: 11, paddingTop: 10, borderTop: `1px solid ${OK.line}` }}>{item.perks.map(perk => <span key={perk} style={{ fontFamily: FX, fontSize: 11.5, color: OK.ink2 }}>✓ {perk}</span>)}</div>}</button>; })}</div></div></div></Screen>;
+  if (offer) return <Screen bg={OK.bg2} statusDark footerPad={92} footer={<PubBar label="Soumettre pour validation" icon="check" onClick={submit}/>}><div data-screen-label="Forfait service"><GreenHeader title="Mon abonnement" onBack={goBack}/><div style={{ padding: '8px 16px 20px' }}><SubscriptionPackPicker value={pkg} onChange={setPkg} context="service"/></div></div></Screen>;
 
   if (step === 0) {
     const footer = jobPhase === 'family'
@@ -9571,7 +9566,7 @@ function ProposerServiceScreen() {
 
   if (preview) return <Screen bg={OK.bg2} statusDark footerPad={92} footer={<div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 50, display: 'flex', gap: 10, padding: `12px 16px ${APP_DETAIL_BOTTOM_PADDING}`, borderTop: `1px solid ${OK.line}`, background: '#fff' }}><button onClick={() => setPreview(false)} style={{ flex: 1, height: 52, borderRadius: 14, border: `1.5px solid ${OK.line}`, background: '#fff', color: OK.ink, fontFamily: FX, fontWeight: 800 }}>Modifier</button><button onClick={() => { setPreview(false); setOffer(true); }} style={{ flex: 1.35, height: 52, borderRadius: 14, border: 0, background: OK.green, color: '#fff', fontFamily: FX, fontWeight: 800 }}>Choisir mon forfait</button></div>}><div data-screen-label="Aperçu de la vitrine"><GreenHeader title="Aperçu de la vitrine" onBack={() => setPreview(false)}/><ProximityVitrine provider={draftProvider} preview/></div></Screen>;
 
-  if (offer) return <Screen bg={OK.bg2} statusDark footerPad={92} footer={<PubBar label="Publier mon service" icon="check" onClick={submit}/>}><div data-screen-label="Forfait service"><GreenHeader title="Votre forfait" onBack={goBack}/><div style={{ padding: '16px' }}><h2 style={{ margin: 0, fontFamily: FX, fontSize: 19, color: OK.green }}>Choisissez votre visibilité</h2><p style={{ margin: '5px 0 14px', fontFamily: FX, fontSize: 12.5, color: OK.ink2 }}>Une vitrine simple est gratuite. Vous pourrez changer de forfait plus tard.</p><div style={{ display: 'grid', gap: 11 }}>{PROXIMITY_PKG.map(item => { const on = pkg === item.id; return <button key={item.id} onClick={() => setPkg(item.id)} style={{ padding: '14px 15px', textAlign: 'left', borderRadius: 16, border: on ? `2px solid ${item.tone}` : `1px solid ${OK.line}`, background: '#fff', cursor: 'pointer' }}><div style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}><strong style={{ flex: 1, fontFamily: FX, fontSize: 16, color: OK.ink }}>{item.name}</strong><strong style={{ fontFamily: FX, fontSize: 19, color: OK.ink }}>{item.priceStr}</strong>{item.per && <span style={{ fontFamily: FX, fontSize: 10.5, color: OK.ink3 }}>{item.per}</span>}</div><div style={{ marginTop: 2, fontFamily: FX, fontSize: 11, color: OK.ink3 }}>{item.tag}</div>{on && <div style={{ display: 'grid', gap: 6, marginTop: 11, paddingTop: 10, borderTop: `1px solid ${OK.line}` }}>{item.perks.map(perk => <span key={perk} style={{ fontFamily: FX, fontSize: 11.5, color: OK.ink2 }}>✓ {perk}</span>)}</div>}</button>; })}</div></div></div></Screen>;
+  if (offer) return <Screen bg={OK.bg2} statusDark footerPad={92} footer={<PubBar label="Publier mon service" icon="check" onClick={submit}/>}><div data-screen-label="Forfait service"><GreenHeader title="Mon abonnement" onBack={goBack}/><div style={{ padding: '8px 16px 20px' }}><SubscriptionPackPicker value={pkg} onChange={setPkg} context="service"/></div></div></Screen>;
 
   const footer = <PubBar label={step === 2 ? 'Voir l’aperçu' : 'Continuer'} disabled={!valid} onClick={() => valid && (step === 2 ? setPreview(true) : setStep(current => current + 1))}/>;
   return <Screen bg={OK.bg2} statusDark footerPad={92} footer={footer}><div data-screen-label="Proposer un service"><GreenHeader title="Proposer un service" onBack={goBack}/><EtabProgress steps={steps} step={step}/>
@@ -9950,45 +9945,8 @@ function PublierScreen({ params }) {
 
         {step === iOffer && (
           <div style={{ padding: '14px 16px 0' }}>
-            <div style={{ fontFamily: FX, fontWeight: 800, fontSize: 18, color: OK.green, margin: '0 2px' }}>Choisissez votre forfait</div>
-            <p style={{ margin: '4px 2px 0', fontFamily: FX, fontSize: 12.5, color: OK.ink2 }}>Publiez gratuitement, ou passez Pro pour plus de visibilité.</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, marginTop: 14 }}>
-              {PKG.map(p => {
-                const on = pkg === p.id;
-                return (
-                  <div key={p.id} onClick={() => setPkg(p.id)} style={{ cursor: 'pointer', background: '#fff', borderRadius: 16, padding: '14px 15px',
-                    border: on ? `2px solid ${p.tone}` : `1px solid ${OK.line}`,
-                    boxShadow: on ? `0 8px 20px ${p.tone}1F` : '0 1px 3px rgba(0,0,0,0.04)', transition: 'border-color .15s ease, box-shadow .15s ease' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                          <span style={{ fontFamily: FX, fontSize: 16, fontWeight: 800, color: OK.ink }}>{p.name}</span>
-                          {p.popular && <span style={{ fontFamily: FX, fontSize: 8.5, fontWeight: 800, color: p.tone, background: p.tone + '18', padding: '3px 8px', borderRadius: 999, letterSpacing: 0.4 }}>POPULAIRE</span>}
-                        </div>
-                        <div style={{ fontFamily: FX, fontSize: 11.5, color: OK.ink3, marginTop: 2 }}>{p.tag}</div>
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'baseline', gap: 3, flexShrink: 0 }}>
-                        <span style={{ fontFamily: FX, fontSize: 22, fontWeight: 800, color: OK.ink, letterSpacing: -0.5, lineHeight: 1 }}>{p.priceStr}</span>
-                        {p.per && <span style={{ fontFamily: FX, fontSize: 11, fontWeight: 600, color: OK.ink3 }}>{p.per}</span>}
-                      </div>
-                      <span style={{ width: 22, height: 22, borderRadius: 999, flexShrink: 0, border: on ? 'none' : `2px solid ${OK.line}`, background: on ? p.tone : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {on && <Icon name="check" size={13} color="#fff" strokeWidth={3}/>}
-                      </span>
-                    </div>
-                    {on && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12, paddingTop: 12, borderTop: `1px solid ${OK.line}` }}>
-                        {p.perks.map(perk => (
-                          <div key={perk} style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
-                            <span style={{ flexShrink: 0, marginTop: 1 }}><Icon name="check" size={14} color={p.tone} strokeWidth={2.8}/></span>
-                            <span style={{ fontFamily: FX, fontSize: 12, color: OK.ink2, lineHeight: 1.35 }}>{perk}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <div style={{ fontFamily: FX, fontWeight: 800, fontSize: 18, color: OK.green, margin: '0 2px 5px' }}>Mon abonnement</div>
+            <SubscriptionPackPicker value={pkg} onChange={setPkg} context="annonce"/>
           </div>
         )}
 
@@ -10009,31 +9967,91 @@ function Toggle({ on, gold }) {
 
 // ── NOTIFICATIONS ───────────────────────────────────────────
 function NotificationsScreen() {
-  const { back } = useNav();
-  const [readAll, setReadAll] = useState(false);
+  const { navigate } = useNav();
+  const [filter, setFilter] = useState('all');
+  const [readIds, setReadIds] = useState(() => new Set());
+  const unread = NOTIFICATIONS.filter(item => item.unread && !readIds.has(item.id));
+  const visible = NOTIFICATIONS.filter(item => (
+    filter === 'all'
+    || (filter === 'unread' && item.unread && !readIds.has(item.id))
+    || (filter === 'messages' && item.type === 'message')
+  ));
+  const recentTimes = ['Il y a 12 min', 'Il y a 1 h', 'Il y a 3 h'];
+  const dayRows = visible.filter(item => recentTimes.includes(item.time));
+  const earlierRows = visible.filter(item => !recentTimes.includes(item.time));
+  const openNotification = item => {
+    setReadIds(current => new Set([...current, item.id]));
+    if (item.type === 'message') navigate('messages');
+    else notifyDemo(item.title);
+  };
+  const markAllRead = () => setReadIds(new Set(NOTIFICATIONS.filter(item => item.unread).map(item => item.id)));
+  const tabs = [['all', 'Tout'], ['unread', 'À lire'], ['messages', 'Messages']];
+  const renderGroup = (title, rows) => !rows.length ? null : (
+    <section style={{ marginTop: 22 }}>
+      <div style={{ display: 'flex', alignItems: 'center', margin: '0 18px 9px' }}>
+        <h2 style={{ flex: 1, margin: 0, fontFamily: FONT_UI, fontSize: 17, fontWeight: 800, color: OK.ink, letterSpacing: -0.25 }}>{title}</h2>
+        <span style={{ fontFamily: FONT_UI, fontSize: 11.5, fontWeight: 700, color: OK.ink3 }}>{rows.length} élément{rows.length > 1 ? 's' : ''}</span>
+      </div>
+      <div style={{ position: 'relative', margin: '0 14px', padding: '1px 12px', borderRadius: 18, background: '#F6F8F6', border: '1px solid #E9EEEA' }}>
+        <span aria-hidden style={{ position: 'absolute', top: 27, bottom: 27, left: 32, width: 1, background: '#DCE7DE' }}/>
+        {rows.map((item, index) => {
+          const isUnread = item.unread && !readIds.has(item.id);
+          return (
+            <button key={item.id} type="button" className="pf-row" onClick={() => openNotification(item)} style={{ position: 'relative', zIndex: 1, width: '100%', padding: '13px 0', display: 'flex', alignItems: 'flex-start', gap: 12, textAlign: 'left', border: 0, borderBottom: index < rows.length - 1 ? '1px solid #E4EAE5' : 0, background: 'transparent', cursor: 'pointer' }}>
+              <span style={{ position: 'relative', width: 40, height: 40, borderRadius: 14, flexShrink: 0, background: item.tone, boxShadow: `0 4px 10px ${item.tone}35`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name={item.icon} size={19} color="#fff" strokeWidth={2.2}/>
+                {isUnread && (
+                  <span aria-label="Nouvelle notification" style={{ position: 'absolute', top: -3, right: -3, width: 10, height: 10, borderRadius: 999, border: '2px solid #F6F8F6', background: OK.green }}/>
+                )}
+              </span>
+              <span style={{ flex: 1, minWidth: 0, paddingTop: 1 }}>
+                <span style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+                  <span style={{ flex: 1, fontFamily: FONT_UI, fontSize: 13.5, fontWeight: isUnread ? 800 : 700, color: OK.ink, lineHeight: 1.3 }}>{item.title}</span>
+                  <span style={{ flexShrink: 0, fontFamily: FONT_UI, fontSize: 10.5, fontWeight: 700, color: isUnread ? OK.green : OK.ink3 }}>{item.time}</span>
+                </span>
+                <span style={{ display: 'block', marginTop: 3, paddingRight: 4, fontFamily: FONT_UI, fontSize: 11.8, lineHeight: 1.42, color: OK.ink2 }}>{item.body}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, marginTop: 6, fontFamily: FONT_UI, fontSize: 10.5, fontWeight: 800, color: item.tone }}>
+                  {item.type === 'message' ? 'Ouvrir la conversation' : 'Voir le détail'}<ArrowRightIcon size={11} weight="bold" aria-hidden/>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
   return (
-    <Screen bg={OK.bg} statusDark={true}>
+    <Screen bg="#fff" statusDark={true} edgeTop>
       <div data-screen-label="Notifications">
-        <GreenHeader title="Notifications" onBack={back}
-          right={<button onClick={() => setReadAll(true)} style={{ height: 30, padding: '0 12px', borderRadius: 999, border: 'none', background: 'rgba(255,255,255,0.16)', color: '#fff', cursor: 'pointer', fontFamily: FX, fontSize: 12, fontWeight: 700 }}>{readAll ? 'Tout est lu' : 'Tout lire'}</button>}/>
-        <div style={{ padding: '10px 14px 0', display: 'flex', flexDirection: 'column', gap: 4 }}>
-          {NOTIFICATIONS.map(n => (
-            <div key={n.id} style={{ display: 'flex', gap: 12, padding: '13px 12px', borderRadius: 14,
-              background: n.unread && !readAll ? 'rgba(0,102,0,0.05)' : 'transparent', position: 'relative' }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, flexShrink: 0, background: n.tone + '1a',
-                display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name={n.icon} size={20} color={n.tone} strokeWidth={2}/>
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontFamily: FX, fontSize: 13.5, fontWeight: 800, color: OK.ink, lineHeight: 1.25 }}>{n.title}</div>
-                <div style={{ fontFamily: FX, fontSize: 12.5, color: OK.ink2, lineHeight: 1.45, marginTop: 3 }}>{n.body}</div>
-                <div style={{ fontFamily: FX, fontSize: 11, color: OK.ink3, marginTop: 5 }}>{n.time}</div>
-              </div>
-              {n.unread && !readAll && <span style={{ width: 8, height: 8, borderRadius: 8, background: OK.red, flexShrink: 0, marginTop: 6 }}/>} 
+        <PageHero img="assets/home-header-bg.jpg" imgPos="center 46%" title="Notifications"
+          subtitle={unread.length ? `${unread.length} information${unread.length > 1 ? 's' : ''} à consulter aujourd’hui` : 'Votre activité est à jour'}
+          right={() => (
+            <HeroIconButton label={unread.length ? 'Tout marquer comme lu' : 'Toutes les notifications sont lues'} onClick={markAllRead} icon={unread.length ? CheckIcon : BellIcon}/>
+          )}/>
+        <div style={{ position: 'relative', zIndex: 2, marginTop: -18, padding: '0 14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.12fr .88fr', overflow: 'hidden', borderRadius: 18, border: '1px solid rgba(255,255,255,.8)', background: '#fff', boxShadow: '0 9px 25px rgba(18,51,30,.12)' }}>
+            <div style={{ minHeight: 82, padding: '13px 14px', background: unread.length ? OK.green : '#F4F7F4', color: unread.length ? '#fff' : OK.ink, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ width: 37, height: 37, borderRadius: 13, flexShrink: 0, background: unread.length ? 'rgba(255,255,255,.17)' : '#DCEBDF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><BellIcon size={19} weight="fill" color={unread.length ? '#fff' : OK.green}/></span>
+              <span><span style={{ display: 'block', fontFamily: FONT_UI, fontSize: 20, fontWeight: 800, lineHeight: 1 }}>{unread.length}</span><span style={{ display: 'block', marginTop: 3, fontFamily: FONT_UI, fontSize: 10.5, fontWeight: 700, lineHeight: 1.2, opacity: .86 }}>{unread.length > 1 ? 'à lire' : 'à lire'}</span></span>
             </div>
-          ))}
+            <div style={{ padding: '13px 14px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#fff' }}>
+              <span style={{ fontFamily: FONT_UI, fontSize: 10.5, fontWeight: 800, letterSpacing: .5, color: OK.ink3, textTransform: 'uppercase' }}>Centre d’activité</span>
+              <span style={{ marginTop: 4, fontFamily: FONT_UI, fontSize: 12.5, fontWeight: 750, lineHeight: 1.35, color: OK.ink }}>{unread.length ? 'Réponses et suivi réunis ici.' : 'Aucune action en attente.'}</span>
+            </div>
+          </div>
+          <div role="tablist" aria-label="Filtrer les notifications" style={{ display: 'flex', gap: 20, padding: '19px 5px 0', borderBottom: '1px solid #E7ECE8' }}>
+            {tabs.map(([id, label]) => {
+              const on = filter === id;
+              const count = id === 'all' ? NOTIFICATIONS.length : id === 'unread' ? unread.length : NOTIFICATIONS.filter(item => item.type === 'message').length;
+              return <button key={id} type="button" role="tab" aria-selected={on} onClick={() => setFilter(id)} style={{ position: 'relative', height: 36, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', fontFamily: FONT_UI, fontSize: 12.5, fontWeight: on ? 800 : 650, color: on ? OK.green : OK.ink3 }}>{label} <span style={{ color: on ? OK.green : '#9AA49C' }}>{count}</span>{on && <span aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: 3, borderRadius: '3px 3px 0 0', background: OK.green }}/>}</button>;
+            })}
+          </div>
         </div>
-        <div style={{ height: 30 }}/>
+        <div style={{ paddingBottom: 30 }}>
+          {renderGroup('Aujourd’hui', dayRows)}
+          {renderGroup('Plus tôt', earlierRows)}
+          {!visible.length && <div style={{ margin: '28px 14px', padding: '34px 22px', textAlign: 'center', background: '#F6F8F6', borderRadius: 18, border: '1px dashed #D9E2DA' }}><BellIcon size={29} color={OK.ink3}/><div style={{ marginTop: 10, fontFamily: FONT_UI, fontSize: 14, fontWeight: 800, color: OK.ink }}>Aucune notification ici</div><div style={{ marginTop: 4, fontFamily: FONT_UI, fontSize: 12, color: OK.ink3 }}>Les nouvelles activités apparaîtront dans cette liste.</div></div>}
+        </div>
       </div>
     </Screen>
   );
@@ -10042,39 +10060,82 @@ function NotificationsScreen() {
 // ── MESSAGES (liste) ────────────────────────────────────────
 function MessagesScreen() {
   const { navigate } = useNav();
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [readThreadIds, setReadThreadIds] = useState(() => new Set());
   const threads = Object.values(SHOPS).map((s, i) => ({
     shop: s,
     last: ['Bonjour, le savon karité est-il dispo ?', 'Oui le RAV4 est toujours disponible 👍', 'La villa est-elle libre en juillet ?', 'Merci pour votre achat !', 'Je vous envoie les tailles ce soir.'][i] || 'Bonjour 👋',
     time: ['12 min', '1 h', 'Hier', '2 j', '3 j'][i] || '1 sem',
-    unread: i < 2,
+    unread: i < 2 && !readThreadIds.has(s.id),
   }));
+  const unread = threads.filter(item => item.unread).length;
+  const shown = threads.filter(item => (filter === 'all' || item.unread) && `${item.shop.name} ${item.last}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const openThread = thread => {
+    setReadThreadIds(current => new Set([...current, thread.shop.id]));
+    navigate('chat', { id: thread.shop.id });
+  };
   return (
-    <Screen bg={OK.bg} statusDark={true} tabBar>
+    <Screen bg="#fff" statusDark={true} tabBar edgeTop>
       <div data-screen-label="Messages">
-        <GreenHeader title="Messages"/>
-        <div style={{ padding: '6px 12px 0' }}>
-          {threads.map((t, i) => (
-            <button key={i} onClick={() => navigate('chat', { id: t.shop.id })} style={{ width: '100%', textAlign: 'left',
-              display: 'flex', gap: 12, alignItems: 'center', padding: '12px 8px', border: 'none',
-              background: 'transparent', cursor: 'pointer', borderBottom: `1px solid ${OK.line}` }}>
+        <PageHero img="assets/baie-cover.png" imgPos="center 38%" title="Messages"
+          subtitle={unread ? `${unread} conversation${unread > 1 ? 's' : ''} attend${unread > 1 ? 'ent' : ''} votre réponse` : 'Vos échanges avec les boutiques et professionnels'}
+          placeholder="Rechercher une conversation" query={query} onQuery={setQuery}
+          right={search => <OkabaHeaderActions search={search}><HeroIconButton label="Démarrer une conversation" onClick={() => notifyDemo('Choisissez une annonce ou un établissement pour écrire')} icon={NotePencilIcon}/></OkabaHeaderActions>}/>
+        {unread > 0 && <section style={{ position: 'relative', zIndex: 2, paddingTop: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', margin: '0 18px 11px' }}>
+            <h2 style={{ flex: 1, margin: 0, fontFamily: FONT_UI, fontSize: 17, fontWeight: 800, color: OK.ink, letterSpacing: -0.25 }}>À lire</h2>
+            <span style={{ fontFamily: FONT_UI, fontSize: 11.5, fontWeight: 800, color: OK.green }}>{unread} nouveau{unread > 1 ? 'x' : ''}</span>
+          </div>
+          <div className="pf-hscroll" style={{ display: 'flex', gap: 10, overflowX: 'auto', padding: '0 14px 3px', scrollSnapType: 'x mandatory' }}>
+            {threads.filter(thread => thread.unread).map(thread => (
+              <button key={thread.shop.id} type="button" className="pf-press" onClick={() => openThread(thread)} style={{ position: 'relative', flexShrink: 0, width: 222, minHeight: 94, padding: 12, border: 0, borderRadius: 17, overflow: 'hidden', background: OK.green, color: '#fff', cursor: 'pointer', textAlign: 'left', scrollSnapAlign: 'start', boxShadow: '0 8px 18px rgba(0,102,0,.2)' }}>
+                <span aria-hidden style={{ position: 'absolute', right: -18, bottom: -24, width: 110, height: 110, borderRadius: 999, background: 'rgba(255,255,255,.1)' }}/>
+                <span style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <Avatar src={thread.shop.avatar} size={42} radius={13}/>
+                  <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: 'block', fontFamily: FONT_UI, fontSize: 13.5, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{thread.shop.name}</span><span style={{ display: 'block', marginTop: 2, fontFamily: FONT_UI, fontSize: 10.5, fontWeight: 700, color: 'rgba(255,255,255,.77)' }}>{thread.time}</span></span>
+                  <span style={{ width: 24, height: 24, borderRadius: 999, background: '#fff', color: OK.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRightIcon size={13} weight="bold" aria-hidden/></span>
+                </span>
+                <span style={{ position: 'relative', display: 'block', marginTop: 10, fontFamily: FONT_UI, fontSize: 11.5, lineHeight: 1.35, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{thread.last}</span>
+              </button>
+            ))}
+          </div>
+        </section>}
+        <div style={{ marginTop: unread ? 18 : -2, paddingBottom: 10 }}>
+          <div role="tablist" aria-label="Filtrer les conversations" style={{ display: 'flex', alignItems: 'center', gap: 20, margin: '0 18px', borderBottom: '1px solid #E7ECE8' }}>
+            {[['all', 'Toutes les conversations'], ['unread', 'Non lues']].map(([id, label]) => {
+              const on = filter === id;
+              return <button key={id} type="button" role="tab" aria-selected={on} onClick={() => setFilter(id)} style={{ position: 'relative', height: 40, padding: 0, border: 0, background: 'transparent', cursor: 'pointer', fontFamily: FONT_UI, fontSize: 12.5, fontWeight: on ? 800 : 650, color: on ? OK.green : OK.ink3 }}>{label}{id === 'unread' && unread > 0 ? ` · ${unread}` : ''}{on && <span aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: 3, borderRadius: '3px 3px 0 0', background: OK.green }}/>}</button>;
+            })}
+          </div>
+        </div>
+        <section style={{ padding: '0 14px 30px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', margin: '18px 4px 9px' }}><h2 style={{ flex: 1, margin: 0, fontFamily: FONT_UI, fontSize: 17, fontWeight: 800, color: OK.ink, letterSpacing: -0.25 }}>Conversations récentes</h2><span style={{ fontFamily: FONT_UI, fontSize: 11.5, fontWeight: 700, color: OK.ink3 }}>{shown.length} échange{shown.length > 1 ? 's' : ''}</span></div>
+          <div style={{ overflow: 'hidden', background: '#F6F8F6', border: '1px solid #E7ECE8', borderRadius: 20, padding: '1px 12px' }}>
+          {shown.map((t, i) => (
+            <button key={t.shop.id} type="button" className="pf-row" onClick={() => openThread(t)} style={{ position: 'relative', width: '100%', textAlign: 'left', display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', border: 'none', background: 'transparent', cursor: 'pointer', borderBottom: i < shown.length - 1 ? '1px solid #E1E8E2' : 0 }}>
+              {t.unread && (
+                <span aria-hidden style={{ position: 'absolute', left: -12, top: 20, bottom: 20, width: 3, borderRadius: '0 4px 4px 0', background: OK.green }}/>
+              )}
               <div style={{ position: 'relative' }}>
                 <Avatar src={t.shop.avatar} size={52} radius={15}/>
                 {t.shop.verified && <span style={{ position: 'absolute', bottom: -2, right: -2, width: 18, height: 18, borderRadius: 999, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="verified" size={16} color={OK.green} strokeWidth={2}/></span>}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontFamily: FX, fontSize: 14.5, fontWeight: 800, color: OK.ink, flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.shop.name}</span>
-                  <span style={{ fontFamily: FX, fontSize: 11, color: t.unread ? OK.green : OK.ink3, fontWeight: t.unread ? 800 : 500 }}>{t.time}</span>
+                  <span style={{ fontFamily: FONT_UI, fontSize: 14.5, fontWeight: 800, color: OK.ink, flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.shop.name}</span>
+                  <span style={{ fontFamily: FONT_UI, fontSize: 11, color: t.unread ? OK.green : OK.ink3, fontWeight: t.unread ? 800 : 500 }}>{t.time}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 3 }}>
-                  <span style={{ flex: 1, fontFamily: FX, fontSize: 12.5, color: t.unread ? OK.ink : OK.ink3, fontWeight: t.unread ? 700 : 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.last}</span>
-                  {t.unread && <span style={{ minWidth: 18, height: 18, padding: '0 5px', borderRadius: 999, background: OK.green, color: '#fff', fontFamily: FX, fontSize: 10.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>1</span>}
+                  <span style={{ flex: 1, fontFamily: FONT_UI, fontSize: 12.5, color: t.unread ? OK.ink : OK.ink3, fontWeight: t.unread ? 700 : 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.last}</span>
+                  {t.unread && <span style={{ minWidth: 18, height: 18, padding: '0 5px', borderRadius: 999, background: OK.green, color: '#fff', fontFamily: FONT_UI, fontSize: 10.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>1</span>}
                 </div>
               </div>
             </button>
           ))}
-        </div>
-        <div style={{ height: 30 }}/>
+          </div>
+          {!shown.length && <div style={{ marginTop: 12, padding: '34px 18px', textAlign: 'center', background: '#F6F8F6', border: '1px dashed #D9E2DA', borderRadius: 18 }}><ChatCircleDotsIcon size={29} color={OK.ink3}/><div style={{ marginTop: 9, fontFamily: FONT_UI, fontSize: 13.5, fontWeight: 800, color: OK.ink }}>Aucune conversation trouvée</div><div style={{ marginTop: 4, fontFamily: FONT_UI, fontSize: 11.5, color: OK.ink3 }}>Essayez un autre nom ou affichez toutes les conversations.</div></div>}
+        </section>
       </div>
     </Screen>
   );
@@ -11528,22 +11589,22 @@ const PF_FLOWS = {
       desc: '', cover: null, logo: null, photos: [], file: '',
       weekHours: Object.fromEntries(ETAB_DAYS.map(day => [day, { on: day !== 'Dimanche', from: '08:00', to: day === 'Samedi' ? '23:00' : '22:00' }])), specialHours: [],
       onlineOnly: false, province: 'Estuaire', city: 'Libreville', zone: '', address: '', gps: null,
-      payments: {}, activities: [], hasProducts: '', madeInGabon: '', offer: 'business', options: { badge: true, featured: true } }),
+      payments: {}, activities: [], hasProducts: '', madeInGabon: '', offer: 'free', offerPeriod: 'year', options: { badge: false, featured: false } }),
     titleOf: d => d.name,
   },
   produit: {
     label: 'Produit', title: 'Ajouter un produit', cta: 'Publier le produit',
-    steps: [['seller', 'Vendeur'], ['product', 'Produit'], ['price', 'Prix & livraison'], ['visibility', 'Visibilité']],
-    init: params => ({ parentId: params?.parent || 'seed-mbolo', name: '', cat: '', desc: '', cover: null, photos: [], priceMode: 'Prix fixe', price: '', stock: '', origin: '', delivery: ['Retrait sur place'] }),
+    steps: [['seller', 'Vendeur'], ['product', 'Produit'], ['price', 'Prix & livraison'], ['visibility', 'Visibilité'], ['offer', 'Forfait']],
+    init: params => ({ parentId: params?.parent || 'seed-mbolo', name: '', cat: '', desc: '', cover: null, photos: [], priceMode: 'Prix fixe', price: '', stock: '', origin: '', delivery: ['Retrait sur place'], offer: 'free', offerPeriod: 'year' }),
     titleOf: d => d.name,
   },
   event: {
     label: 'Événement', title: 'Créer un événement', cta: 'Publier l’événement',
-    steps: [['event', 'Événement'], ['where', 'Date & lieu'], ['tickets', 'Billetterie'], ['visibility', 'Visibilité']],
+    steps: [['event', 'Événement'], ['where', 'Date & lieu'], ['tickets', 'Billetterie'], ['visibility', 'Visibilité'], ['offer', 'Forfait']],
     init: params => {
       const parent = pfContentById(params?.parent || 'seed-mbolo');
       return { parentId: parent?.id || '', title: '', etype: '', desc: '', cover: null, photos: [], date: '', start: '20:00', end: '', venueMode: parent ? 'parent' : 'other',
-        venue: parent?.address || '', province: 'Estuaire', city: parent?.city || 'Libreville', zone: parent?.zone || '', priceMode: 'Gratuit', price: '', capacity: '', booking: 'Réservation O’KABA' };
+        venue: parent?.address || '', province: 'Estuaire', city: parent?.city || 'Libreville', zone: parent?.zone || '', priceMode: 'Gratuit', price: '', capacity: '', booking: 'Réservation O’KABA', offer: 'free', offerPeriod: 'year' };
     },
     titleOf: d => d.title,
   },
@@ -12410,10 +12471,37 @@ function PfSuccess({ kind, item }) {
 // publication et actions post-création.
 const ETAB_DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 const ETAB_OFFERS = [
-  { id: 'standard', name: 'Standard', price: 50000, tag: 'Visibilité de base', perks: ['Fiche dans l’annuaire', 'Coordonnées et horaires', 'Localisation sur la carte', 'Descriptif court'] },
-  { id: 'business', name: 'Business', price: 100000, tag: 'Plus de visibilité', recommended: true, perks: ['Tout Standard', 'Galerie jusqu’à 10 photos', 'Descriptif complet et réseaux sociaux', 'Catalogue produits et réservations', 'Statistiques de visites'] },
-  { id: 'premium', name: 'Premium', price: 200000, tag: 'Visibilité maximale', perks: ['Tout Business', 'Bandeau « À la une » en tête de rubrique', 'Priorité dans les résultats', 'Accompagnement dédié'] },
+  { id: 'free', name: 'Free', price: 0, tag: 'Pour démarrer', perks: ['1 page professionnelle', '2 annonces actives', '3 photos par annonce', '1 événement et 1 promotion', 'Annuaire et géolocalisation', 'Suivi et messagerie'] },
+  { id: 'starter', name: 'Starter', price: 48000, tag: 'Faites-vous connaître', perks: ['1 page enrichie · 15 photos', '15 annonces actives', '6 photos + 1 vidéo par annonce', '3 événements + 3 promotions', '2 boosts et 2 vidéos Flash par mois', 'Statistiques et message d’accueil'] },
+  { id: 'business', name: 'Business', price: 144000, tag: 'Développez vos ventes', recommended: true, perks: ['50 annonces actives', 'Boutique · 100 produits', 'Commandes et paiement en ligne', 'Stocks, devis et factures', 'Réservation et billetterie', '5 boosts par mois · statistiques détaillées'] },
+  { id: 'premium', name: 'Premium', price: 288000, tag: 'Accélérez votre croissance', perks: ['150 annonces actives', 'Boutique · 500 produits', 'Tous les outils Business', '10 boosts par mois', 'Bannières accueil et fil', '2 campagnes push par mois · assistance prioritaire'] },
 ];
+const SUBSCRIPTION_PERIODS = [{ id: 'quarter', label: 'Trimestriel', months: 3 }, { id: 'half', label: 'Semestriel', months: 6 }, { id: 'year', label: 'Annuel', months: 12 }];
+function SubscriptionPackPicker({ value, onChange, context = 'publication', period, onPeriodChange }) {
+  const [localPeriod, setLocalPeriod] = useState('year');
+  const selectedPeriod = SUBSCRIPTION_PERIODS.find(item => item.id === period) || SUBSCRIPTION_PERIODS.find(item => item.id === localPeriod);
+  const changePeriod = next => onPeriodChange ? onPeriodChange(next) : setLocalPeriod(next);
+  const selected = ETAB_OFFERS.find(item => item.id === value) || ETAB_OFFERS[0];
+  const hasPaidPlan = selected.price > 0;
+  const total = Math.round(selected.price * selectedPeriod.months / 12);
+  const monthly = Math.round(selected.price / 12);
+  return <div style={{ display: 'grid', gap: 12 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 5, padding: '4px 0' }} role="radiogroup" aria-label="Choisir un forfait">
+      {ETAB_OFFERS.map(item => { const active = item.id === selected.id; return <button key={item.id} type="button" role="radio" aria-checked={active} onClick={() => onChange(item.id)} style={{ minWidth: 0, padding: '10px 2px', borderRadius: 12, border: active ? `1.5px solid ${OK.green}` : `1px solid ${OK.line}`, background: active ? 'rgba(11,124,57,.08)' : '#fff', color: active ? OK.green : OK.ink2, fontFamily: FX, fontSize: 10, fontWeight: 800, cursor: 'pointer', whiteSpace: 'nowrap' }}>{item.name.toUpperCase()}</button>; })}
+    </div>
+    {hasPaidPlan && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6 }} role="radiogroup" aria-label="Durée de l’abonnement">
+      {SUBSCRIPTION_PERIODS.map(item => { const active = selectedPeriod.id === item.id; return <button key={item.id} type="button" role="radio" aria-checked={active} onClick={() => changePeriod(item.id)} style={{ minWidth: 0, padding: '9px 3px', borderRadius: 11, border: active ? `1px solid ${OK.green}` : `1px solid ${OK.line}`, background: active ? 'rgba(11,124,57,.08)' : 'transparent', color: active ? OK.green : OK.ink3, fontFamily: FX, fontSize: 10.5, fontWeight: active ? 800 : 650, cursor: 'pointer' }}>{item.label}</button>; })}
+    </div>}
+    <div style={{ padding: 16, borderRadius: 18, background: '#fff', border: `1px solid ${OK.line}`, boxShadow: '0 5px 18px rgba(25,45,30,.05)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ flex: 1, fontFamily: FX, fontSize: 18, fontWeight: 800, color: OK.ink }}>{selected.name}</span>{selected.recommended && <span style={{ padding: '5px 9px', borderRadius: 999, background: 'rgba(245,184,0,.18)', color: '#715500', fontFamily: FX, fontSize: 10, fontWeight: 800 }}>Recommandé</span>}</div>
+      <div style={{ marginTop: 3, fontFamily: FX, fontSize: 12, color: OK.ink3 }}>{selected.tag} · {context}</div>
+      <div style={{ marginTop: 14, fontFamily: FX, fontSize: 23, fontWeight: 800, color: OK.green }}>{total ? fcfa(total) : 'Gratuit'}<span style={{ marginLeft: 5, fontSize: 11, fontWeight: 600, color: OK.ink3 }}>{hasPaidPlan ? `/ ${selectedPeriod.label.toLowerCase()} · soit ${fcfa(monthly)} / mois` : '· sans engagement'}</span></div>
+      <div style={{ height: 1, margin: '14px 0', background: OK.line }}/>
+      <div style={{ display: 'grid', gap: 10 }}>{selected.perks.map(perk => <div key={perk} style={{ display: 'flex', alignItems: 'flex-start', gap: 9, fontFamily: FX, fontSize: 12.5, lineHeight: 1.4, color: OK.ink2 }}><CheckIcon size={16} weight="bold" color={OK.green} aria-hidden style={{ flexShrink: 0 }}/>{perk}</div>)}</div>
+      <div style={{ marginTop: 14, padding: '10px 12px', borderRadius: 12, background: OK.bg2, fontFamily: FX, fontSize: 11.5, color: OK.ink2 }}>Le forfait sera associé à votre {context}. Vous pourrez le modifier plus tard.</div>
+    </div>
+  </div>;
+}
 const ETAB_OPTIONS = [
   { id: 'badge', label: 'Badge établissement certifié', price: 25000 },
   { id: 'featured', label: 'Référencement Featured · Top 5', price: 50000 },
@@ -12431,8 +12519,9 @@ const ETAB_PAYMENTS = [
 // Catégorie choisie → type de fiche utilisé par le moteur de diffusion.
 const ETAB_CAT_TYPE = { food: 'resto', hotel: 'hotel', commerce: 'commerce', sante: 'sante', loisir: 'loisir', culture: 'loisir' };
 const etabQuote = d => {
-  const offer = ETAB_OFFERS.find(item => item.id === d.offer) || ETAB_OFFERS[1];
-  const lines = [[`Abonnement ${offer.name}`, offer.price], ...ETAB_OPTIONS.filter(opt => d.options?.[opt.id]).map(opt => [opt.label, opt.price])];
+  const offer = ETAB_OFFERS.find(item => item.id === d.offer) || ETAB_OFFERS[0];
+  const period = SUBSCRIPTION_PERIODS.find(item => item.id === d.offerPeriod) || SUBSCRIPTION_PERIODS[2];
+  const lines = [[offer.price ? `Abonnement ${offer.name} · ${period.label.toLowerCase()}` : `Abonnement ${offer.name}`, Math.round(offer.price * period.months / 12)], ...ETAB_OPTIONS.filter(opt => d.options?.[opt.id]).map(opt => [opt.label, Math.round(opt.price * period.months / 12)])];
   const ht = lines.reduce((sum, [, price]) => sum + price, 0);
   const tva = Math.round(ht * 0.18);
   const css = Math.round(ht * 0.01);
@@ -12729,25 +12818,9 @@ function EtabStepBody({ stepId, d, set, errors }) {
     case 'offer': {
       const quote = etabQuote(d);
       return (<>
-        <PfStepHead eyebrow="Votre offre" title="Choisissez votre offre" sub="Abonnement annuel. La structure de votre fiche reste la même ; l’offre enrichit son contenu et sa mise en avant."/>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }} role="radiogroup">
-          {ETAB_OFFERS.map(offer => {
-            const on = d.offer === offer.id;
-            return (
-              <button key={offer.id} type="button" role="radio" aria-checked={on} onClick={() => set({ offer: offer.id })} style={{ position: 'relative', minWidth: 0, padding: '18px 8px 12px', borderRadius: 16, cursor: 'pointer', textAlign: 'center', border: on ? '2px solid #006600' : '1px solid #E2E6E2', background: on ? 'rgba(0,102,0,0.05)' : '#fff' }}>
-                {offer.recommended && <span style={{ position: 'absolute', top: -9, left: '50%', transform: 'translateX(-50%)', padding: '2px 8px', borderRadius: 999, background: '#006600', color: '#fff', fontFamily: FX, fontSize: 10, fontWeight: 800, whiteSpace: 'nowrap' }}>Recommandé</span>}
-                <span style={{ display: 'block', fontFamily: FX, fontSize: 14, fontWeight: 800, color: OK.ink }}>{offer.name}</span>
-                <span style={{ display: 'block', marginTop: 2, fontFamily: FX, fontSize: 10.5, color: OK.ink3 }}>{offer.tag}</span>
-                <span style={{ display: 'block', marginTop: 8, fontFamily: FX, fontSize: 16, fontWeight: 800, color: on ? '#006600' : OK.ink }}>{fcfa(offer.price).replace(/ F$/, '')}</span>
-                <span style={{ display: 'block', fontFamily: FX, fontSize: 10.5, color: OK.ink3 }}>FCFA / an</span>
-              </button>
-            );
-          })}
-        </div>
+        <PfStepHead eyebrow="Mon abonnement" title="Une offre pour chaque ambition" sub="Choisissez le niveau de visibilité et les outils adaptés à votre activité. Le forfait Free est accessible à tous."/>
+        <SubscriptionPackPicker value={d.offer} onChange={offer => set({ offer })} period={d.offerPeriod} onPeriodChange={offerPeriod => set({ offerPeriod })} context="établissement"/>
         {errors.offer && <p role="alert" style={{ margin: 0, fontFamily: FX, fontSize: 12, fontWeight: 700, color: OK.red }}>{errors.offer}</p>}
-        <PfSection title={`Inclus dans ${quote.offer.name}`}>
-          {quote.offer.perks.map(perk => <div key={perk} style={{ display: 'flex', alignItems: 'center', gap: 9, fontFamily: FX, fontSize: 13, color: OK.ink2 }}><CheckIcon size={16} weight="bold" color="#006600" aria-hidden/>{perk}</div>)}
-        </PfSection>
         <PfSection title="Options" sub="Facultatif.">
           {ETAB_OPTIONS.map(opt => {
             const on = Boolean(d.options?.[opt.id]);
@@ -12758,12 +12831,12 @@ function EtabStepBody({ stepId, d, set, errors }) {
             </button>;
           })}
         </PfSection>
-        <PfSection title="Devis estimé">
+        {quote.ht > 0 && <PfSection title="Devis estimé">
           {quote.lines.map(([label, price]) => <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontFamily: FX, fontSize: 13, color: OK.ink2 }}><span>{label}</span><span>{fcfa(price)}</span></div>)}
           <div style={{ height: 1, background: '#EEF0EE' }}/>
           {[['Total HT', quote.ht], ['TVA (18 %)', quote.tva], ['CCS (1 %)', quote.css]].map(([label, price]) => <div key={label} style={{ display: 'flex', justifyContent: 'space-between', fontFamily: FX, fontSize: 13, color: OK.ink2 }}><span>{label}</span><span>{fcfa(price)}</span></div>)}
           <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: FX, fontSize: 17, fontWeight: 800, color: OK.ink }}><span>Total TTC</span><span>{fcfa(quote.ttc)}</span></div>
-        </PfSection>
+        </PfSection>}
       </>);
     }
     default: return null;
@@ -12788,7 +12861,9 @@ function EtabCheckout({ d, onBack, onPublished }) {
     return () => clearTimeout(timer);
   }, [phase]);
   const finish = () => { const saved = onPublished(); setItem(saved); setPhase('done'); };
+  useEffect(() => { if (phase === 'pay' && quote.ttc === 0) finish(); }, [phase, quote.ttc]);
   const box = { background: '#fff', borderRadius: 18, border: '1px solid #E8EBE8', padding: 16 };
+  if (phase === 'pay' && quote.ttc === 0) return null;
   if (phase === 'done') return (
     <Screen bg={PF_BG}>
       <div data-screen-label="Établissement publié" style={{ padding: `calc(${APP_HEADER_TOP} + 26px) 18px 28px` }}>
@@ -12880,7 +12955,7 @@ function MyFicheScreen({ params }) {
     open: today ? Boolean(today.on) : undefined, hours: today?.on ? `Aujourd’hui · ${today.from} – ${today.to}` : 'Fermé aujourd’hui',
     phone: d.phone ? `+241 ${d.phone}` : '', email: d.email, address: d.onlineOnly ? 'Activité en ligne' : [d.address, d.zone, d.city].filter(Boolean).join(' · ') || d.contactAddress,
     links: { facebook: d.facebook, instagram: d.instagram, website: d.website, whatsapp: d.whatsapp ? `241${d.whatsapp.replace(/\D/g, '')}` : '' },
-    desc: d.desc, tags: d.activities || [], verified: Boolean(d.options?.badge), business: d.offer !== 'standard',
+    desc: d.desc, tags: d.activities || [], verified: Boolean(d.options?.badge), business: ['business', 'premium'].includes(d.offer),
   }}/>;
 }
 
@@ -12889,7 +12964,12 @@ function PfCreateScreen({ params }) {
   const flow = PF_FLOWS[kind];
   const { back, canBack, reset, setPubSheet } = useNav();
   const draft = params?.resume ? pfDrafts()[kind] : null;
-  const [d, setD] = useState(() => draft?.data || { ...flow.init(params), ...(params?.prefill || {}) });
+  const [d, setD] = useState(() => {
+    const initial = draft?.data || { ...flow.init(params), ...(params?.prefill || {}) };
+    if (kind === 'etab' && initial.offer === 'standard') return { ...initial, offer: 'free' };
+    if (kind === 'etab' && initial.offer === 'pro') return { ...initial, offer: 'starter' };
+    return initial;
+  });
   const [step, setStep] = useState(() => draft?.step || params?.startStep || 0);
   const [tried, setTried] = useState(false);
   const [askExit, setAskExit] = useState(false);
@@ -12964,7 +13044,7 @@ function PfCreateScreen({ params }) {
         )}
         <div style={{ padding: '4px 18px 2px', fontFamily: FX, fontSize: 12, fontWeight: 700, color: OK.ink3 }}>Étape {step + 1} sur {topLabels.length} · {review ? 'Aperçu' : steps[step][1]}</div>
         <div key={step} className="pf-step" style={{ padding: '10px 16px 24px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }}>
-          {review ? <PfPreview kind={kind} d={d} goStep={goStep}/> : flow.custom ? <EtabStepBody stepId={stepId} d={d} set={set} errors={errors}/> : <PfStepBody kind={kind} stepId={stepId} d={d} set={set} errors={errors} goStep={goStep}/>}
+          {review ? <PfPreview kind={kind} d={d} goStep={goStep}/> : flow.custom ? <EtabStepBody stepId={stepId} d={d} set={set} errors={errors}/> : stepId === 'offer' ? <><PfStepHead eyebrow="Mon abonnement" title="Une offre pour chaque ambition" sub="Choisissez le forfait associé à cette publication. Vous pouvez aussi continuer gratuitement."/><SubscriptionPackPicker value={d.offer} onChange={offer => set({ offer })} period={d.offerPeriod} onPeriodChange={offerPeriod => set({ offerPeriod })} context={kind === 'event' ? 'événement' : 'publication'}/></> : <PfStepBody kind={kind} stepId={stepId} d={d} set={set} errors={errors} goStep={goStep}/>}
         </div>
       </div>
       <PfExitSheet open={askExit} onStay={() => setAskExit(false)} onSave={saveAndExit} onDiscard={() => { pfDropDraft(kind); setAskExit(false); leave(); }}/>
